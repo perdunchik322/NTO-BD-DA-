@@ -1,0 +1,52 @@
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <iomanip>
+#include <numeric>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int K;
+    cin >> K;
+
+    vector<long long> C(K);
+
+    for (auto& c : C)
+        cin >> c;
+
+    long long N = accumulate(C.begin(), C.end(), 0LL);
+
+    vector<bool> valid(K);
+    vector<double> inv(K, 0.0);
+
+    for (int i = 0; i < K; ++i) {
+        valid[i] = (C[i] > 0 && C[i] < N);
+
+        if (valid[i])
+            inv[i] = sqrt(static_cast<double>(C[i]) / (N - C[i]));
+    }
+
+    cout << fixed << setprecision(16);
+
+    for (int i = 0; i < K; ++i) {
+        for (int j = 0; j < K; ++j) {
+            if (j > 0)
+                cout << ' ';
+
+            if (!valid[i] || !valid[j])
+                cout << "nan";
+            else if (i == j)
+                cout << 1.0;
+            else
+                cout << -inv[i] * inv[j];
+        }
+
+        cout << '\n';
+    }
+
+    return 0;
+}

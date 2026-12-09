@@ -1,0 +1,53 @@
+import sys
+
+def main():
+    tokens = sys.stdin.buffer.read().split()
+    pos = 0
+
+    num_axes = int(tokens[pos]); pos += 1
+    shape = [int(tokens[pos + i]) for i in range(num_axes)]; pos += num_axes
+
+    total = 1
+    for size in shape:
+        total *= size
+
+    flat = [int(tokens[pos + i]) for i in range(total)]; pos += total
+    permutation = [int(tokens[pos + i]) for i in range(num_axes)]; pos += num_axes
+
+    significant = []
+    for new_axis in range(num_axes):
+        old_axis = permutation[new_axis] - 1
+        if shape[old_axis] > 1:
+            significant.append(new_axis)
+
+    new_sizes = [shape[permutation[axis] - 1] for axis in significant]
+    old_axes = [permutation[axis] - 1 for axis in significant]
+    num_active = len(significant)
+
+    old_strides_full = [0] * num_axes
+    step = 1
+    for k in range(num_axes - 1, -1, -1):
+        old_strides_full[k] = step
+        step *= shape[k]
+
+    old_strides_active = [old_strides_full[axis] for axis in old_axes]
+
+    new_strides = [0] * num_active
+    step = 1
+    for t in range(num_active - 1, -1, -1):
+        new_strides[t] = step
+        step *= new_sizes[t]
+
+    result = [0] * total
+    for flat_pos in range(total):
+        remainder = flat_pos
+        old_flat = 0
+        for t in range(num_active):
+            coord = remainder // new_strides[t]
+            remainder -= coord * new_strides[t]
+            old_flat += coord * old_strides_active[t]
+        result[flat_pos] = flat[old_flat]
+
+    sys.stdout.write(' '.join(map(str, result)))
+
+main()
