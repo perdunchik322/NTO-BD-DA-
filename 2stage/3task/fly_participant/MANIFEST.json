@@ -1,0 +1,8 @@
+{
+  "README.md": "d0d89fe7869ad566fd70d2fe9bb3b096eeeac6779e39a74771c055d80434da99",
+  "requirements.txt": "a23aaf94250a9f53031a592980142245a848e2372b6c6c3093e8260b129265b8",
+  "fly_emulator.py": "deb88416f954ffb06bddffa77dafb0f57a3263423d84662c2af25de2823bb49c",
+  "demo.py": "9ed24268a27808722cb6d847d865b67c44db93f5d79f944ae23b21eccfd83f18",
+  "demo.fly": "84da5c9e7cf04c6e8dfaf3e7de3315bf2653c9a8c1669fadf5c22aedccfc23a5",
+  "train.npz": "ad9d542bdca31766701dcdbb219618c34e4082249c70007a9dc1ebc5f751ff03"
+}
